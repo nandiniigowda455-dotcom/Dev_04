@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawHaven – Every Stray Deserves Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --amber: #E87B3A;
+    --amber-light: #F4A55D;
+    --amber-dark: #C45F1C;
+    --cream: #FAF6EF;
+    --brown: #3D2B1F;
+    --brown-light: #6B4C3B;
+    --green: #4A7C59;
+    --green-light: #6AAB7A;
+    --red: #C0392B;
+    --gold: #D4A843;
+    --shadow: 0 8px 40px rgba(61,43,31,0.12);
+    --shadow-hover: 0 16px 60px rgba(61,43,31,0.22);
+    --radius: 16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--brown); }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    background: rgba(250,246,239,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,123,58,0.15);
+    padding: 0 2rem;
+    display: flex; align-items:center; justify-content:space-between;
+    height: 70px;
+    box-shadow: 0 2px 20px rgba(61,43,31,0.08);
+    transition: all 0.3s;
+  }
+  .logo {
+    font-family:'Playfair Display',serif;
+    font-size:1.6rem; font-weight:900;
+    color:var(--amber); letter-spacing:-0.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo-paw { font-size:1.4rem; }
+  .nav-links { display:flex; gap:0.1rem; list-style:none; }
+  .nav-links a {
+    text-decoration:none; color:var(--brown-light);
+    font-size:0.875rem; font-weight:500;
+    padding:8px 12px; border-radius:8px;
+    transition:all 0.2s;
+  }
+  .nav-links a:hover { color:var(--amber); background:rgba(232,123,58,0.08); }
+  .nav-right { display:flex; align-items:center; gap:12px; }
+  .profile-btn {
+    display:flex; align-items:center; gap:8px;
+    background:var(--amber); color:#fff;
+    border:none; padding:8px 16px; border-radius:100px;
+    font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:600;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .profile-btn:hover { background:var(--amber-dark); transform:translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    height: 100vh; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    background: linear-gradient(135deg, #3D2B1F 0%, #6B4C3B 40%, #E8A87C 100%);
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background-image: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1600&q=80');
+    background-size:cover; background-position:center;
+    opacity:0.25;
+  }
+  .hero-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(to bottom, rgba(61,43,31,0.6) 0%, rgba(61,43,31,0.8) 100%);
+  }
+  .hero-content {
+    position:relative; text-align:center; color:#fff;
+    max-width:700px; padding:2rem;
+    animation: fadeUp 1s ease forwards;
+  }
+  .hero-badge {
+    display:inline-block;
+    background:rgba(232,123,58,0.2); border:1px solid rgba(232,123,58,0.5);
+    color:var(--amber-light); font-size:0.8rem; font-weight:600;
+    letter-spacing:2px; text-transform:uppercase;
+    padding:6px 18px; border-radius:100px; margin-bottom:1.5rem;
+  }
+  .hero-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.5rem, 6vw, 4.5rem);
+    font-weight:900; line-height:1.1;
+    margin-bottom:1.2rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .hero-sub {
+    font-size:1.1rem; color:rgba(255,255,255,0.8);
+    margin-bottom:2.5rem; line-height:1.7;
+  }
+  .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn-primary {
+    background:var(--amber); color:#fff;
+    border:none; padding:14px 32px; border-radius:100px;
+    font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600;
+    cursor:pointer; transition:all 0.3s;
+    text-decoration:none; display:inline-block;
+    box-shadow: 0 4px 20px rgba(232,123,58,0.4);
+  }
+  .btn-primary:hover { background:var(--amber-dark); transform:translateY(-3px); box-shadow:0 8px 30px rgba(232,123,58,0.5); }
+  .btn-outline {
+    background:transparent; color:#fff;
+    border:2px solid rgba(255,255,255,0.5); padding:14px 32px; border-radius:100px;
+    font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600;
+    cursor:pointer; transition:all 0.3s;
+    text-decoration:none; display:inline-block;
+  }
+  .btn-outline:hover { background:rgba(255,255,255,0.1); border-color:#fff; transform:translateY(-3px); }
+  .hero-scroll {
+    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+    color:rgba(255,255,255,0.6); font-size:0.8rem; letter-spacing:2px;
+    text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:8px;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll i { font-size:1.2rem; }
+
+  /* SECTIONS */
+  section { padding:6rem 2rem; }
+  .container { max-width:1200px; margin:0 auto; }
+  .section-label {
+    font-size:0.75rem; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+    color:var(--amber); margin-bottom:0.75rem;
+  }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2rem,4vw,3rem); font-weight:700;
+    color:var(--brown); line-height:1.2; margin-bottom:1rem;
+  }
+  .section-sub { color:var(--brown-light); font-size:1rem; line-height:1.7; max-width:550px; }
+
+  /* ABOUT */
+  #about { background:#fff; }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .about-img {
+    border-radius:var(--radius); overflow:hidden;
+    height:480px; position:relative;
+    box-shadow: var(--shadow-hover);
+  }
+  .about-img img { width:100%; height:100%; object-fit:cover; }
+  .about-img-badge {
+    position:absolute; bottom:1.5rem; left:1.5rem;
+    background:var(--amber); color:#fff;
+    padding:12px 20px; border-radius:12px;
+    font-size:0.875rem; font-weight:600;
+  }
+  .about-img-badge span { font-size:1.5rem; font-weight:900; display:block; }
+  .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2.5rem; }
+  .stat-card {
+    background:var(--cream); border-radius:var(--radius);
+    padding:1.5rem; border:1px solid rgba(232,123,58,0.15);
+    transition:all 0.3s;
+  }
+  .stat-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--amber); }
+  .stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--amber); }
+  .stat-label { font-size:0.875rem; color:var(--brown-light); font-weight:500; margin-top:4px; }
+
+  /* DOGS GALLERY */
+  #dogs { background:var(--cream); }
+  .dogs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; margin-top:3rem; }
+  .dog-card {
+    background:#fff; border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow);
+    transition:all 0.3s; border:1px solid rgba(61,43,31,0.06);
+  }
+  .dog-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-hover); }
+  .dog-img { height:220px; overflow:hidden; position:relative; }
+  .dog-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+  .dog-card:hover .dog-img img { transform:scale(1.06); }
+  .dog-status {
+    position:absolute; top:12px; right:12px;
+    padding:4px 10px; border-radius:100px;
+    font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+  }
+  .status-healthy { background:#d4edda; color:#155724; }
+  .status-recovering { background:#fff3cd; color:#856404; }
+  .status-urgent { background:#f8d7da; color:#721c24; }
+  .dog-info { padding:1.25rem; }
+  .dog-name { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--brown); }
+  .dog-meta { display:flex; gap:12px; margin:8px 0; }
+  .dog-meta span { font-size:0.8rem; color:var(--brown-light); display:flex; align-items:center; gap:4px; }
+  .dog-story { font-size:0.875rem; color:var(--brown-light); line-height:1.6; margin-bottom:1rem; }
+  .btn-view {
+    width:100%; background:var(--cream); color:var(--amber);
+    border:2px solid var(--amber); padding:10px; border-radius:10px;
+    font-family:'DM Sans',sans-serif; font-size:0.875rem; font-weight:600;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .btn-view:hover { background:var(--amber); color:#fff; }
+
+  /* SUCCESS STORIES */
+  #stories { background:var(--brown); color:#fff; }
+  #stories .section-title { color:#fff; }
+  #stories .section-label { color:var(--amber-light); }
+  .carousel { position:relative; overflow:hidden; margin-top:3rem; }
+  .carousel-track { display:flex; transition:transform 0.5s ease; }
+  .story-card {
+    min-width:100%; padding:0 2rem;
+    display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;
+  }
+  .story-imgs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .story-img {
+    border-radius:12px; overflow:hidden;
+    height:200px; position:relative;
+  }
+  .story-img img { width:100%; height:100%; object-fit:cover; }
+  .story-img-label {
+    position:absolute; bottom:8px; left:8px;
+    background:rgba(0,0,0,0.7); color:#fff;
+    font-size:0.7rem; font-weight:600; padding:3px 8px; border-radius:6px;
+  }
+  .story-text { color:rgba(255,255,255,0.85); }
+  .story-quote {
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem; font-style:italic; line-height:1.5;
+    color:#fff; margin-bottom:1rem;
+  }
+  .story-author { color:var(--amber-light); font-size:0.875rem; font-weight:600; }
+  .story-dog { font-size:0.8rem; opacity:0.7; }
+  .carousel-controls { display:flex; justify-content:center; gap:12px; margin-top:2rem; }
+  .carousel-btn {
+    background:rgba(255,255,255,0.15); color:#fff;
+    border:none; width:44px; height:44px; border-radius:50%;
+    font-size:1rem; cursor:pointer; transition:all 0.2s;
+  }
+  .carousel-btn:hover { background:var(--amber); }
+  .carousel-dots { display:flex; gap:8px; align-items:center; }
+  .dot {
+    width:8px; height:8px; border-radius:50%;
+    background:rgba(255,255,255,0.3); cursor:pointer; transition:all 0.2s;
+    border:none;
+  }
+  .dot.active { background:var(--amber); width:24px; border-radius:4px; }
+
+  /* ADOPTION FORM */
+  #adopt { background:#fff; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+  .form-box { background:var(--cream); border-radius:var(--radius); padding:2.5rem; }
+  .form-group { margin-bottom:1.25rem; }
+  .form-group label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color:var(--brown); }
+  .form-group input, .form-group select, .form-group textarea {
+    width:100%; padding:12px 16px;
+    border:1.5px solid rgba(61,43,31,0.15); border-radius:10px;
+    font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--brown);
+    background:#fff; transition:all 0.2s; outline:none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color:var(--amber); box-shadow:0 0 0 3px rgba(232,123,58,0.1);
+  }
+  .form-group textarea { height:100px; resize:vertical; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .btn-submit {
+    width:100%; background:var(--amber); color:#fff;
+    border:none; padding:14px; border-radius:10px;
+    font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600;
+    cursor:pointer; transition:all 0.3s;
+    box-shadow:0 4px 20px rgba(232,123,58,0.3);
+  }
+  .btn-submit:hover { background:var(--amber-dark); transform:translateY(-2px); }
+  .adoption-info h3 { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:1rem; }
+  .adoption-steps { margin-top:1.5rem; }
+  .step {
+    display:flex; gap:1rem; margin-bottom:1.25rem; align-items:flex-start;
+  }
+  .step-num {
+    width:36px; height:36px; border-radius:50%;
+    background:var(--amber); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:0.875rem; flex-shrink:0;
+  }
+  .step-text h4 { font-size:0.95rem; font-weight:600; margin-bottom:4px; }
+  .step-text p { font-size:0.85rem; color:var(--brown-light); line-height:1.5; }
+
+  /* REPORT A STRAY */
+  #report { background:var(--cream); }
+  .report-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .report-illustration {
+    background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+    border-radius:var(--radius); padding:3rem; text-align:center; color:#fff;
+    box-shadow: var(--shadow-hover);
+  }
+  .report-illustration i { font-size:5rem; margin-bottom:1rem; opacity:0.9; }
+  .report-illustration h3 { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:0.75rem; }
+  .report-illustration p { opacity:0.85; line-height:1.6; }
+  .upload-zone {
+    border:2px dashed rgba(61,43,31,0.25); border-radius:10px;
+    padding:2rem; text-align:center; color:var(--brown-light);
+    cursor:pointer; transition:all 0.2s;
+  }
+  .upload-zone:hover { border-color:var(--amber); color:var(--amber); }
+  .upload-zone i { font-size:2rem; margin-bottom:0.5rem; }
+
+  /* VOLUNTEER */
+  #volunteer { background:#fff; }
+  .volunteer-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+  .role-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
+  .role-card {
+    border:2px solid rgba(61,43,31,0.1); border-radius:12px; padding:1.25rem;
+    text-align:center; cursor:pointer; transition:all 0.2s;
+  }
+  .role-card:hover, .role-card.active { border-color:var(--amber); background:rgba(232,123,58,0.05); }
+  .role-card i { font-size:1.8rem; color:var(--amber); margin-bottom:8px; }
+  .role-card h4 { font-size:0.875rem; font-weight:600; }
+
+  /* DONATION */
+  #donate { background: linear-gradient(135deg, var(--brown) 0%, #5C3D2E 100%); color:#fff; }
+  #donate .section-title { color:#fff; }
+  #donate .section-label { color:var(--amber-light); }
+  .donate-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .amount-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:1.5rem 0; }
+  .amount-btn {
+    background:rgba(255,255,255,0.08); color:#fff;
+    border:2px solid rgba(255,255,255,0.2);
+    padding:14px; border-radius:12px;
+    font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:700;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .amount-btn:hover, .amount-btn.active { background:var(--amber); border-color:var(--amber); }
+  .custom-amount {
+    width:100%; padding:14px 16px;
+    border:2px solid rgba(255,255,255,0.2); border-radius:12px;
+    background:rgba(255,255,255,0.08); color:#fff;
+    font-family:'DM Sans',sans-serif; font-size:1rem;
+    outline:none; margin-bottom:1.5rem;
+    transition:all 0.2s;
+  }
+  .custom-amount::placeholder { color:rgba(255,255,255,0.5); }
+  .custom-amount:focus { border-color:var(--amber); }
+  .progress-section { background:rgba(255,255,255,0.05); border-radius:var(--radius); padding:2rem; }
+  .progress-bar-bg {
+    background:rgba(255,255,255,0.15); border-radius:100px; height:12px; margin:12px 0;
+    overflow:hidden;
+  }
+  .progress-bar-fill {
+    height:100%; background: linear-gradient(90deg, var(--amber), var(--amber-light));
+    border-radius:100px; width:68%;
+    animation: growBar 2s ease 0.5s both;
+  }
+  .progress-stats { display:flex; justify-content:space-between; margin-top:0.5rem; }
+  .progress-stats span { font-size:0.875rem; opacity:0.8; }
+  .impact-items { margin-top:2rem; }
+  .impact-item { display:flex; align-items:center; gap:12px; margin-bottom:12px; opacity:0.85; }
+  .impact-item i { color:var(--amber-light); width:20px; }
+
+  /* CONTACT */
+  #contact { background:var(--cream); }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+  .contact-info { }
+  .contact-detail {
+    display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.5rem;
+  }
+  .contact-icon {
+    width:44px; height:44px; border-radius:12px;
+    background:var(--amber); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem; flex-shrink:0;
+  }
+  .contact-detail h4 { font-size:0.875rem; font-weight:600; margin-bottom:4px; }
+  .contact-detail p { font-size:0.875rem; color:var(--brown-light); }
+  .social-links { display:flex; gap:12px; margin-top:1.5rem; }
+  .social-link {
+    width:44px; height:44px; border-radius:12px;
+    background:#fff; color:var(--brown);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; text-decoration:none;
+    border:1px solid rgba(61,43,31,0.1);
+    transition:all 0.2s;
+  }
+  .social-link:hover { background:var(--amber); color:#fff; border-color:var(--amber); }
+  .map-embed {
+    border-radius:var(--radius); overflow:hidden; height:300px;
+    border:1px solid rgba(61,43,31,0.1);
+    background:#e8e0d8;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--brown-light); margin-top:1.5rem;
+    font-size:0.875rem;
+  }
+  .map-embed iframe { width:100%; height:100%; border:none; }
+
+  /* FOOTER */
+  footer {
+    background:var(--brown); color:rgba(255,255,255,0.8);
+    padding:3rem 2rem 1.5rem;
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; max-width:1200px; margin:0 auto; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .footer-brand h3 { font-family:'Playfair Display',serif; font-size:1.5rem; color:#fff; margin-bottom:0.75rem; }
+  .footer-brand p { font-size:0.875rem; line-height:1.6; }
+  .emergency {
+    background:var(--amber); color:#fff;
+    border-radius:10px; padding:12px 16px; margin-top:1rem;
+    font-size:0.875rem;
+  }
+  .emergency strong { display:block; font-size:0.75rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:2px; }
+  .footer-links h4 { color:#fff; font-size:0.875rem; font-weight:600; margin-bottom:1rem; text-transform:uppercase; letter-spacing:1px; }
+  .footer-links ul { list-style:none; }
+  .footer-links li { margin-bottom:8px; }
+  .footer-links a { text-decoration:none; color:rgba(255,255,255,0.6); font-size:0.875rem; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--amber-light); }
+  .footer-bottom { text-align:center; padding-top:1.5rem; font-size:0.8rem; max-width:1200px; margin:0 auto; }
+
+  /* MODAL */
+  .modal-overlay {
+    position:fixed; inset:0; z-index:2000;
+    background:rgba(61,43,31,0.7); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity 0.3s;
+  }
+  .modal-overlay.open { opacity:1; pointer-events:all; }
+  .modal {
+    background:#fff; border-radius:var(--radius);
+    width:90%; max-width:600px; max-height:90vh; overflow-y:auto;
+    transform:scale(0.9); transition:transform 0.3s;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  }
+  .modal-overlay.open .modal { transform:scale(1); }
+  .modal-img { height:280px; overflow:hidden; position:relative; }
+  .modal-img img { width:100%; height:100%; object-fit:cover; }
+  .modal-body { padding:2rem; }
+  .modal-close {
+    position:absolute; top:1rem; right:1rem;
+    background:rgba(0,0,0,0.5); color:#fff; border:none;
+    width:36px; height:36px; border-radius:50%; font-size:1rem;
+    cursor:pointer; transition:all 0.2s; z-index:1;
+  }
+  .modal-close:hover { background:var(--amber); }
+  .modal-dog-name { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; margin-bottom:0.5rem; }
+  .modal-meta { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:1rem; }
+  .modal-tag {
+    background:var(--cream); padding:6px 14px; border-radius:100px;
+    font-size:0.8rem; font-weight:600; color:var(--brown-light);
+  }
+  .modal-story { line-height:1.7; color:var(--brown-light); margin-bottom:1.5rem; }
+
+  /* SUCCESS POPUP */
+  .popup-overlay {
+    position:fixed; inset:0; z-index:3000;
+    background:rgba(0,0,0,0.5); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity 0.3s;
+  }
+  .popup-overlay.open { opacity:1; pointer-events:all; }
+  .popup {
+    background:#fff; border-radius:var(--radius);
+    padding:3rem; text-align:center; max-width:400px; width:90%;
+    transform:scale(0.8) translateY(20px); transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .popup-overlay.open .popup { transform:scale(1) translateY(0); }
+  .popup-icon { font-size:4rem; margin-bottom:1rem; }
+  .popup h3 { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:0.75rem; }
+  .popup p { color:var(--brown-light); line-height:1.6; margin-bottom:1.5rem; }
+  .popup-close {
+    background:var(--amber); color:#fff; border:none;
+    padding:12px 28px; border-radius:100px;
+    font-family:'DM Sans',sans-serif; font-size:0.95rem; font-weight:600;
+    cursor:pointer; transition:all 0.2s;
+  }
+  .popup-close:hover { background:var(--amber-dark); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes bounce {
+    0%,100% { transform:translateX(-50%) translateY(0); }
+    50% { transform:translateX(-50%) translateY(-8px); }
+  }
+  @keyframes growBar {
+    from { width:0; }
+    to { width:68%; }
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    .about-grid, .form-grid, .report-grid, .volunteer-grid, .donate-grid, .contact-grid, .story-card { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .about-img { height:300px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo"><span class="logo-paw">🐾</span> PawHaven</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#dogs">Rescue Dogs</a></li>
+    <li><a href="#stories">Success Stories</a></li>
+    <li><a href="#adopt">Adopt</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="profile-btn"><i class="fas fa-user-circle"></i> Priya_K</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🐕 Rescue • Rehabilitate • Rehome</div>
+    <h1 class="hero-title">Every Stray Deserves Love & Shelter ❤️</h1>
+    <p class="hero-sub">We rescue injured and abandoned dogs across the city, provide medical care, and find them loving forever homes. Every paw matters.</p>
+    <div class="hero-btns">
+      <a href="#adopt" class="btn-primary">🏠 Adopt Now</a>
+      <a href="#report" class="btn-outline">📍 Report a Stray</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=800&q=80" alt="Rescued dog">
+        <div class="about-img-badge"><span>2015</span>Founded in Bengaluru</div>
+      </div>
+      <div>
+        <div class="section-label">Our Mission</div>
+        <h2 class="section-title">Turning Strays Into Family Members</h2>
+        <p class="section-sub">PawHaven is a non-profit rescue organization dedicated to the welfare of stray and abandoned dogs. We operate 24/7 rescue lines, provide full medical rehabilitation, and run a thorough adoption matching program to ensure every dog finds their perfect family.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num" id="stat1">0</div><div class="stat-label">🐕 Dogs Rescued</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat2">0</div><div class="stat-label">🏠 Dogs Adopted</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat3">0</div><div class="stat-label">🙋 Active Volunteers</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat4">₹0</div><div class="stat-label">💝 Total Donations</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESCUE DOGS -->
+<section id="dogs">
+  <div class="container">
+    <div class="section-label">Find Your Companion</div>
+    <h2 class="section-title">Dogs Waiting for a Home</h2>
+    <p class="section-sub">Each dog here has survived hardship and is ready to give unconditional love to the right family.</p>
+    <div class="dogs-grid" id="dogsGrid"></div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section id="stories">
+  <div class="container">
+    <div class="section-label">Happy Tails</div>
+    <h2 class="section-title">Stories That Warm the Heart</h2>
+    <div class="carousel">
+      <div class="carousel-track" id="carouselTrack">
+        <!-- Stories injected by JS -->
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="carousel-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ADOPTION FORM -->
+<section id="adopt">
+  <div class="container">
+    <div class="form-grid">
+      <div class="adoption-info">
+        <div class="section-label">Open Your Home</div>
+        <h2 class="section-title">Start Your Adoption Journey</h2>
+        <p class="section-sub">Adopting a rescue dog is one of the most rewarding decisions you'll ever make. Here's how the process works:</p>
+        <div class="adoption-steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><h4>Submit Application</h4><p>Fill out the form with your details and preferred dog.</p></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><h4>Home Assessment</h4><p>Our team visits to ensure a safe, loving environment.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><h4>Meet & Greet</h4><p>Spend time with your potential companion at our shelter.</p></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><h4>Take Them Home!</h4><p>Complete paperwork and welcome your new family member.</p></div></div>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;">Adoption Application</h3>
+        <form id="adoptForm" onsubmit="submitAdoption(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name" required></div>
+            <div class="form-group"><label>Phone *</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input type="email" placeholder="you@example.com" required></div>
+          <div class="form-group"><label>Address *</label><input type="text" placeholder="Your full address" required></div>
+          <div class="form-group">
+            <label>Select Dog *</label>
+            <select required>
+              <option value="">Choose a dog...</option>
+              <option>Bruno – Labrador Mix (3 yrs)</option>
+              <option>Luna – Indian Indie (2 yrs)</option>
+              <option>Max – German Shepherd (4 yrs)</option>
+              <option>Bella – Beagle Mix (1 yr)</option>
+              <option>Rocky – Rottweiler Mix (5 yrs)</option>
+              <option>Daisy – Spitz Mix (2 yrs)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Why do you want to adopt?</label><textarea placeholder="Tell us about yourself and why you'd be a great pet parent..."></textarea></div>
+          <button type="submit" class="btn-submit">Submit Application 🐾</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT A STRAY -->
+<section id="report">
+  <div class="container">
+    <div class="report-grid">
+      <div class="report-illustration">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>See a Stray? Act Now!</h3>
+        <p>Your report could save a life. Our rescue team is available 24/7 and will respond within 2 hours to any report.</p>
+        <div style="margin-top:2rem;padding:1rem;background:rgba(255,255,255,0.15);border-radius:12px;">
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Emergency Hotline</div>
+          <div style="font-size:1.5rem;font-weight:700;">📞 1800-PAW-HELP</div>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;">Report a Stray Dog</h3>
+        <form onsubmit="submitReport(event)">
+          <div class="form-group"><label>Location *</label><input type="text" placeholder="Street, landmark, area..." required></div>
+          <div class="form-group">
+            <label>Dog's Condition *</label>
+            <select required>
+              <option value="">Select condition...</option>
+              <option>Injured / Bleeding</option>
+              <option>Sick / Lethargic</option>
+              <option>Starving</option>
+              <option>Healthy but abandoned</option>
+              <option>Aggressive / Scared</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Contact Number *</label><input type="tel" placeholder="Your phone number" required></div>
+          <div class="form-group"><label>Upload Photo</label>
+            <div class="upload-zone" onclick="this.style.borderColor='var(--amber)'">
+              <i class="fas fa-camera"></i>
+              <p style="font-size:0.875rem;margin-top:8px;">Click to upload or drag & drop</p>
+              <p style="font-size:0.75rem;opacity:0.7;">JPG, PNG up to 10MB</p>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" style="background:var(--green);">Send Report 🆘</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer">
+  <div class="container">
+    <div class="volunteer-grid">
+      <div>
+        <div class="section-label">Join the Pack</div>
+        <h2 class="section-title">Become a Volunteer</h2>
+        <p class="section-sub">Our volunteers are the heart of PawHaven. Whether you have a few hours a week or can foster a dog, every bit of help transforms lives.</p>
+        <div class="role-cards">
+          <div class="role-card active" onclick="selectRole(this)"><i class="fas fa-hands-helping"></i><h4>Shelter Care</h4></div>
+          <div class="role-card" onclick="selectRole(this)"><i class="fas fa-car"></i><h4>Transport</h4></div>
+          <div class="role-card" onclick="selectRole(this)"><i class="fas fa-home"></i><h4>Foster Parent</h4></div>
+          <div class="role-card" onclick="selectRole(this)"><i class="fas fa-camera"></i><h4>Photography</h4></div>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;">Volunteer Registration</h3>
+        <form onsubmit="submitVolunteer(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your name" required></div>
+            <div class="form-group"><label>Phone *</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+          </div>
+          <div class="form-group">
+            <label>Preferred Role *</label>
+            <select required>
+              <option value="">Select a role...</option>
+              <option>Shelter Care</option>
+              <option>Dog Transport</option>
+              <option>Foster Parent</option>
+              <option>Photography / Social Media</option>
+              <option>Fundraising</option>
+              <option>Veterinary Support</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Availability *</label>
+            <select required>
+              <option value="">When can you help?</option>
+              <option>Weekdays (Morning)</option>
+              <option>Weekdays (Evening)</option>
+              <option>Weekends Only</option>
+              <option>Flexible – Anytime</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-submit">Register as Volunteer 💪</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION -->
+<section id="donate">
+  <div class="container">
+    <div class="donate-grid">
+      <div>
+        <div class="section-label">Make a Difference</div>
+        <h2 class="section-title">Your Donation Saves Lives</h2>
+        <p style="color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:2rem;">Every rupee goes directly towards food, medical care, and shelter for rescued dogs. No administrative overhead – 100% to the dogs.</p>
+        <div class="impact-items">
+          <div class="impact-item"><i class="fas fa-check-circle"></i> ₹100 feeds a dog for 3 days</div>
+          <div class="impact-item"><i class="fas fa-check-circle"></i> ₹500 covers basic vaccinations</div>
+          <div class="impact-item"><i class="fas fa-check-circle"></i> ₹1000 funds a full health checkup</div>
+          <div class="impact-item"><i class="fas fa-check-circle"></i> ₹5000 sponsors surgery costs</div>
+        </div>
+        <div class="progress-section" style="margin-top:2rem;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-weight:600;">Monthly Goal Progress</span>
+            <span style="color:var(--amber-light);font-weight:700;">68%</span>
+          </div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill"></div></div>
+          <div class="progress-stats">
+            <span>₹1,36,000 raised</span>
+            <span>Goal: ₹2,00,000</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-box" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.5rem;color:#fff;">Choose Your Impact</h3>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.875rem;margin-bottom:1.5rem;">Select an amount or enter your own</p>
+        <div class="amount-grid">
+          <button class="amount-btn" onclick="selectAmount(this,'100')">₹100</button>
+          <button class="amount-btn active" onclick="selectAmount(this,'500')">₹500</button>
+          <button class="amount-btn" onclick="selectAmount(this,'1000')">₹1,000</button>
+          <button class="amount-btn" onclick="selectAmount(this,'2000')" style="grid-column:span 3;">₹2,000</button>
+        </div>
+        <input class="custom-amount" id="customAmount" type="number" placeholder="Or enter custom amount (₹)">
+        <div class="form-group"><label style="color:rgba(255,255,255,0.7)">Cardholder Name</label><input type="text" placeholder="Name on card" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;"></div>
+        <div class="form-row">
+          <div class="form-group"><label style="color:rgba(255,255,255,0.7)">Card Number</label><input type="text" placeholder="•••• •••• •••• ••••" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;"></div>
+          <div class="form-group"><label style="color:rgba(255,255,255,0.7)">CVV / Expiry</label><input type="text" placeholder="CVV / MM-YY" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff;"></div>
+        </div>
+        <button class="btn-submit" onclick="submitDonation()" style="margin-top:0.5rem;">Donate Now ❤️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">We'd Love to Hear From You</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-detail"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><p>hello@pawhaven.org<br>rescue@pawhaven.org</p></div></div>
+        <div class="contact-detail"><div class="contact-icon"><i class="fas fa-phone"></i></div><div><h4>Phone</h4><p>+91 80 2345 6789<br>1800-PAW-HELP (24/7 Rescue)</p></div></div>
+        <div class="contact-detail"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Address</h4><p>12, Rescue Lane, Indiranagar<br>Bengaluru, Karnataka – 560038</p></div></div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.8568!2d77.6411!3d12.9784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzQyLjIiTiA3N8KwMzgnMjcuOCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="form-box">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;">Send a Message</h3>
+        <form onsubmit="submitContact(event)">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name" required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+          <div class="form-group"><label>Message</label><textarea style="height:130px;" placeholder="Write your message here..." required></textarea></div>
+          <button type="submit" class="btn-submit">Send Message 📬</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🐾 PawHaven</h3>
+      <p>A non-profit rescue organization in Bengaluru dedicated to saving, rehabilitating, and rehoming stray dogs since 2015.</p>
+      <div class="emergency"><strong>🚨 24/7 Emergency Rescue</strong>1800-PAW-HELP (Toll Free)</div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#dogs">Rescue Dogs</a></li>
+        <li><a href="#stories">Success Stories</a></li>
+        <li><a href="#adopt">Adopt</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#report">Report a Stray</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">80G Tax Receipt</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+        <li><a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PawHaven Rescue. All rights reserved. Made with ❤️ for dogs everywhere.</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="dogModal">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-img"><img id="modalImg" src="" alt=""></div>
+    <div class="modal-body">
+      <div class="modal-dog-name" id="modalName"></div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <p class="modal-story" id="modalStory"></p>
+      <button class="btn-submit" onclick="window.location='#adopt'">Apply to Adopt 🏠</button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUPS -->
+<div class="popup-overlay" id="adoptPopup">
+  <div class="popup">
+    <div class="popup-icon">🎉</div>
+    <h3>Application Submitted!</h3>
+    <p>Thank you for applying to adopt. Our team will review your application and reach out within 48 hours. Every dog deserves a loving home!</p>
+    <button class="popup-close" onclick="closePopup('adoptPopup')">Wonderful! 🐾</button>
+  </div>
+</div>
+
+<div class="popup-overlay" id="reportPopup">
+  <div class="popup">
+    <div class="popup-icon">🚨</div>
+    <h3>Report Received!</h3>
+    <p>Our rescue team has been notified and will respond within 2 hours. Thank you for saving a life today!</p>
+    <button class="popup-close" onclick="closePopup('reportPopup')">Thank you! ❤️</button>
+  </div>
+</div>
+
+<div class="popup-overlay" id="volunteerPopup">
+  <div class="popup">
+    <div class="popup-icon">💪</div>
+    <h3>Welcome to the Pack!</h3>
+    <p>You're now registered as a PawHaven volunteer. We'll send your orientation details via WhatsApp. Together we can save more lives!</p>
+    <button class="popup-close" onclick="closePopup('volunteerPopup')">Can't wait! 🐕</button>
+  </div>
+</div>
+
+<div class="popup-overlay" id="donatePopup">
+  <div class="popup">
+    <div class="popup-icon">💝</div>
+    <h3>Donation Successful!</h3>
+    <p id="donatePopupMsg">Your generous donation has been received. You'll get an 80G tax exemption receipt via email. You're a true hero for our furry friends!</p>
+    <button class="popup-close" onclick="closePopup('donatePopup')">You're Amazing! 🌟</button>
+  </div>
+</div>
+
+<div class="popup-overlay" id="contactPopup">
+  <div class="popup">
+    <div class="popup-icon">📬</div>
+    <h3>Message Sent!</h3>
+    <p>Thank you for reaching out! We'll get back to you within 24 hours. In emergencies, please call our 24/7 helpline.</p>
+    <button class="popup-close" onclick="closePopup('contactPopup')">Got it! 👍</button>
+  </div>
+</div>
+
+<script>
+// DOG DATA
+const dogs = [
+  {
+    name: "Bruno", age: "3 years", breed: "Labrador Mix", status: "healthy",
+    img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80",
+    story: "Bruno was found tied to a pole in the rain, abandoned by his family. After 6 months of love and care at PawHaven, he's now fully vaccinated, neutered, and ready to be someone's best friend.",
+    details: "Bruno is a gentle giant who loves playing fetch and cuddles. He's great with kids and other dogs. House-trained and knows basic commands."
+  },
+  {
+    name: "Luna", age: "2 years", breed: "Indian Indie", status: "healthy",
+    img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=80",
+    story: "Luna was rescued from a construction site where she was living under debris. She was malnourished but her spirit never broke. Now she's a joyful, energetic girl looking for an active family.",
+    details: "Luna loves morning runs and is incredibly loyal. She's been socialized with other animals and is good with older children. Fully vaccinated."
+  },
+  {
+    name: "Max", age: "4 years", breed: "German Shepherd Mix", status: "recovering",
+    img: "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=600&q=80",
+    story: "Max was found with a broken leg after being hit by a vehicle. After successful surgery and 4 months of rehabilitation, he's nearly fully recovered and ready for his forever home.",
+    details: "Max is intelligent, obedient, and fiercely loyal. He does best with experienced dog owners and a spacious home. Excellent watchdog."
+  },
+  {
+    name: "Bella", age: "1 year", breed: "Beagle Mix", status: "healthy",
+    img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80",
+    story: "Bella was surrendered as a puppy when her owners moved cities. Despite being let down by humans, she has boundless love and trust to give. She'll melt your heart instantly!",
+    details: "Bella is curious, playful, and incredibly affectionate. She loves exploring and has a nose for adventure. Perfect for families with kids."
+  },
+  {
+    name: "Rocky", age: "5 years", breed: "Rottweiler Mix", status: "healthy",
+    img: "https://images.unsplash.com/photo-1558788353-f76d92427f16?w=600&q=80",
+    story: "Rocky was used as a guard dog and kept chained for years. After rehabilitation and patient training, he has transformed into a calm, gentle dog who just wants someone to love him.",
+    details: "Rocky is calm, well-trained, and deeply grateful for kindness. He does best as the only pet in an adult household with a yard. Very protective."
+  },
+  {
+    name: "Daisy", age: "2 years", breed: "Spitz Mix", status: "recovering",
+    img: "https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=600&q=80",
+    story: "Daisy was brought in with severe mange and skin infections. After months of treatment, her fluffy white coat is growing back beautifully. She's a true survivor with a huge personality!",
+    details: "Daisy is vocal, expressive, and loves being the center of attention. She's playful and does well with other small dogs. Apartment-friendly."
+  }
+];
+
+// SUCCESS STORIES
+const stories = [
+  {
+    beforeImg: "https://images.unsplash.com/photo-1516407437155-1b75e65c11f7?w=400&q=80",
+    afterImg: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80",
+    quote: "Adopting Buddy changed our entire family. We didn't save him – he saved us.",
+    author: "Anjali & Rohan Sharma",
+    dog: "Adopted Bruno's brother, Buddy"
+  },
+  {
+    beforeImg: "https://images.unsplash.com/photo-1558788353-f76d92427f16?w=400&q=80",
+    afterImg: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&q=80",
+    quote: "Mango came to us broken and afraid. A year later, she runs to the door every time I come home. Pure magic.",
+    author: "Preethi Nair",
+    dog: "Adopted Mango, 3yr Indie female"
+  },
+  {
+    beforeImg: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&q=80",
+    afterImg: "https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=400&q=80",
+    quote: "I was hesitant about adopting a 'damaged' dog. Charlie proved every single one of my fears wrong.",
+    author: "Vikram Reddy",
+    dog: "Adopted Charlie, 4yr Beagle mix"
+  }
+];
+
+// RENDER DOGS
+function renderDogs() {
+  const grid = document.getElementById('dogsGrid');
+  grid.innerHTML = dogs.map((d,i) => `
+    <div class="dog-card">
+      <div class="dog-img">
+        <img src="${d.img}" alt="${d.name}">
+        <div class="dog-status status-${d.status}">${d.status === 'healthy' ? '✅ Healthy' : '🔄 Recovering'}</div>
+      </div>
+      <div class="dog-info">
+        <div class="dog-name">${d.name}</div>
+        <div class="dog-meta">
+          <span><i class="fas fa-birthday-cake"></i> ${d.age}</span>
+          <span><i class="fas fa-dog"></i> ${d.breed}</span>
+        </div>
+        <p class="dog-story">${d.story.substring(0,100)}...</p>
+        <button class="btn-view" onclick="openModal(${i})">View Details & Adopt</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// MODAL
+function openModal(i) {
+  const d = dogs[i];
+  document.getElementById('modalImg').src = d.img;
+  document.getElementById('modalName').textContent = d.name;
+  document.getElementById('modalMeta').innerHTML = `
+    <span class="modal-tag">🎂 ${d.age}</span>
+    <span class="modal-tag">🐕 ${d.breed}</span>
+    <span class="modal-tag dog-status status-${d.status}" style="background:${d.status==='healthy'?'#d4edda':'#fff3cd'};color:${d.status==='healthy'?'#155724':'#856404'}">${d.status==='healthy'?'✅ Healthy':'🔄 Recovering'}</span>
+  `;
+  document.getElementById('modalStory').innerHTML = `<strong>Rescue Story:</strong> ${d.story}<br><br><strong>About ${d.name}:</strong> ${d.details}`;
+  document.getElementById('dogModal').classList.add('open');
+}
+function closeModal() { document.getElementById('dogModal').classList.remove('open'); }
+
+// CAROUSEL
+let currentSlide = 0;
+function renderCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const dots = document.getElementById('carouselDots');
+  track.innerHTML = stories.map(s => `
+    <div class="story-card">
+      <div class="story-imgs">
+        <div class="story-img"><img src="${s.beforeImg}" alt="Before"><div class="story-img-label">Before</div></div>
+        <div class="story-img"><img src="${s.afterImg}" alt="After"><div class="story-img-label">After ❤️</div></div>
+      </div>
+      <div class="story-text">
+        <p class="story-quote">"${s.quote}"</p>
+        <div class="story-author">— ${s.author}</div>
+        <div class="story-dog">${s.dog}</div>
+      </div>
+    </div>
+  `).join('');
+  dots.innerHTML = stories.map((_,i) => `<button class="dot ${i===0?'active':''}" onclick="goToSlide(${i})"></button>`).join('');
+}
+function goToSlide(n) {
+  currentSlide = n;
+  document.getElementById('carouselTrack').style.transform = `translateX(-${n*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===n));
+}
+document.getElementById('prevBtn').onclick = () => goToSlide((currentSlide-1+stories.length)%stories.length);
+document.getElementById('nextBtn').onclick = () => goToSlide((currentSlide+1)%stories.length);
+setInterval(() => goToSlide((currentSlide+1)%stories.length), 5000);
+
+// STATS ANIMATION
+function animateStats() {
+  const targets = [{id:'stat1',end:2847,prefix:'',suffix:''},{id:'stat2',end:2341,prefix:'',suffix:''},{id:'stat3',end:187,prefix:'',suffix:''},{id:'stat4',end:48,prefix:'₹',suffix:'L+'}];
+  targets.forEach(t => {
+    let start = 0; const el = document.getElementById(t.id);
+    const step = Math.ceil(t.end / 60);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, t.end);
+      el.textContent = t.prefix + start.toLocaleString() + t.suffix;
+      if(start >= t.end) clearInterval(timer);
+    }, 30);
+  });
+}
+
+// INTERSECTION OBSERVER for stats
+const aboutObs = new IntersectionObserver(entries => {
+  if(entries[0].isIntersecting) { animateStats(); aboutObs.disconnect(); }
+},{threshold:0.3});
+aboutObs.observe(document.getElementById('about'));
+
+// FORMS
+function submitAdoption(e) { e.preventDefault(); document.getElementById('adoptPopup').classList.add('open'); e.target.reset(); }
+function submitReport(e) { e.preventDefault(); document.getElementById('reportPopup').classList.add('open'); e.target.reset(); }
+function submitVolunteer(e) { e.preventDefault(); document.getElementById('volunteerPopup').classList.add('open'); e.target.reset(); }
+function submitContact(e) { e.preventDefault(); document.getElementById('contactPopup').classList.add('open'); e.target.reset(); }
+
+function submitDonation() {
+  const custom = document.getElementById('customAmount').value;
+  const active = document.querySelector('.amount-btn.active');
+  const amt = custom || (active ? active.textContent : '₹500');
+  document.getElementById('donatePopupMsg').textContent = `Your donation of ${amt} has been processed successfully. An 80G tax exemption receipt will be sent to your email. You're a true hero for our furry friends!`;
+  document.getElementById('donatePopup').classList.add('open');
+}
+
+function closePopup(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close modal on overlay click
+document.getElementById('dogModal').onclick = (e) => { if(e.target===document.getElementById('dogModal')) closeModal(); };
+
+// DONATION AMOUNT SELECTION
+function selectAmount(btn, amount) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('customAmount').value = '';
+}
+
+// ROLE SELECTION
+function selectRole(card) {
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+}
+
+// INIT
+renderDogs();
+renderCarousel();
+</script>
+</body>
+</html>
